@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masud Pervez — Business & Strategy Consultant</title>
+<meta name="description" content="Masud Pervez is a business & strategy consultant based in Chattogram, Bangladesh, helping founders turn strategy into working operations.">
+<link rel="icon" type="image/jpeg" href="masud-photo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  :root{
+    --ink:#12233D;
+    --canvas:#F7F5F0;
+    --canvas-warm:#EFEAE0;
+    --brass:#B08D57;
+    --brass-soft:#D9C9A8;
+    --slate:#3D5A80;
+    --text:#1B1B18;
+    --text-soft:#5B5B54;
+    --white:#FFFFFF;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--canvas);
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(18,35,61,0.035) 1px, transparent 0);
+    background-size:26px 26px;
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+    color:var(--ink);
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    background:rgba(247,245,240,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(18,35,61,0.08);
+    transition:box-shadow .3s ease;
+  }
+  header.scrolled{
+    box-shadow:0 8px 24px -16px rgba(18,35,61,0.25);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:76px;
+  }
+  .logo{
+    font-family:'Fraunces', serif;
+    font-size:1.15rem;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .logo span{color:var(--brass);}
+  .navlinks{
+    display:flex;
+    gap:36px;
+    font-size:0.92rem;
+    letter-spacing:0.02em;
+  }
+  .navlinks a{
+    position:relative;
+    color:var(--text-soft);
+    transition:color .25s ease;
+  }
+  .navlinks a:hover, .navlinks a:focus-visible{color:var(--ink);}
+  .navlinks a::after{
+    content:'';
+    position:absolute;
+    left:0; bottom:-6px;
+    width:0; height:1px;
+    background:var(--brass);
+    transition:width .25s ease;
+  }
+  .navlinks a:hover::after{width:100%;}
+  .nav-cta{
+    border:1px solid var(--ink);
+    padding:9px 20px;
+    border-radius:2px;
+    font-size:0.85rem;
+    transition:all .25s ease;
+  }
+  .nav-cta:hover{background:var(--ink); color:var(--canvas);}
+
+  /* ===== HERO ===== */
+  .hero{
+    padding:170px 0 110px;
+    position:relative;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr;
+    gap:60px;
+    align-items:end;
+  }
+  .eyebrow{
+    font-size:0.8rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--brass);
+    font-weight:600;
+    margin-bottom:22px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:28px; height:1px;
+    background:var(--brass);
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.4vw, 4.6rem);
+    line-height:1.04;
+    font-weight:500;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--slate);
+  }
+  .signature-mark{
+    margin-top:22px;
+    width:230px;
+    height:auto;
+    display:block;
+  }
+  .signature-mark path{
+    fill:none;
+    stroke:var(--ink);
+    stroke-width:2;
+    stroke-linecap:round;
+    stroke-dasharray:520;
+    stroke-dashoffset:520;
+    animation:sign 1.8s cubic-bezier(.65,0,.35,1) .4s forwards;
+  }
+  @keyframes sign{to{stroke-dashoffset:0;}}
+
+  .hero-side{
+    border-left:1px solid rgba(18,35,61,0.15);
+    padding-left:32px;
+  }
+  .hero-side p{
+    color:var(--text-soft);
+    font-size:1.02rem;
+    margin-bottom:28px;
+  }
+  .stat-row{
+    display:flex;
+    gap:34px;
+  }
+  .stat b{
+    font-family:'Fraunces', serif;
+    font-size:1.7rem;
+    color:var(--ink);
+    display:block;
+    font-weight:500;
+  }
+  .stat span{
+    font-size:0.78rem;
+    color:var(--text-soft);
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+
+  /* ===== SECTION LABEL ===== */
+  .section-label{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:52px;
+  }
+  .section-label .num{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    color:var(--brass-soft);
+    font-size:1.4rem;
+  }
+  .section-label h2{
+    font-size:2rem;
+  }
+
+  section{padding:100px 0;}
+  .divider{height:1px; background:rgba(18,35,61,0.1); max-width:1120px; margin:0 auto;}
+
+  /* ===== ABOUT ===== */
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.4fr;
+    gap:64px;
+  }
+  .about-portrait{
+    aspect-ratio:3/4;
+    background:linear-gradient(160deg, var(--ink), var(--slate));
+    background-image:url('masud-photo.jpeg');
+    background-size:cover;
+    background-position:center top;
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 24px 48px -20px rgba(18,35,61,0.35);
+  }
+  .about-portrait::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    border:1px solid rgba(247,245,240,0.25);
+    pointer-events:none;
+  }
+  .about-portrait::after{
+    content:'';
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size:5rem;
+    color:rgba(247,245,240,0.14);
+    font-weight:600;
+  }
+  .about-text p{
+    color:var(--text-soft);
+    margin-bottom:18px;
+    font-size:1.02rem;
+    max-width:56ch;
+  }
+  .about-text p:first-of-type{
+    color:var(--text);
+    font-size:1.18rem;
+    font-family:'Fraunces', serif;
+    font-weight:400;
+    line-height:1.5;
+  }
+  .credentials{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px 30px;
+  }
+  .credentials div{
+    border-top:1px solid rgba(18,35,61,0.15);
+    padding-top:12px;
+    font-size:0.88rem;
+  }
+  .credentials b{display:block; color:var(--ink); font-weight:500; margin-bottom:3px;}
+  .credentials span{color:var(--text-soft);}
+
+  /* ===== SERVICES ===== */
+  .services-list{
+    border-top:1px solid rgba(18,35,61,0.15);
+  }
+  .service-row{
+    display:grid;
+    grid-template-columns:80px 1fr 1.2fr;
+    gap:32px;
+    padding:34px 0;
+    border-bottom:1px solid rgba(18,35,61,0.15);
+    align-items:start;
+    transition:padding-left .3s ease;
+  }
+  .service-row:hover{padding-left:12px; background:rgba(176,141,87,0.05);}
+  .service-row .idx{
+    font-family:'Fraunces', serif;
+    color:var(--brass);
+    font-size:1rem;
+  }
+  .service-row h3{font-size:1.3rem; font-weight:500;}
+  .service-row p{color:var(--text-soft); font-size:0.98rem;}
+
+  /* ===== WORK ===== */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:2px;
+    background:rgba(18,35,61,0.12);
+  }
+  .work-card{
+    background:var(--canvas);
+    padding:36px 30px;
+    min-height:220px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    transition:background .3s ease;
+  }
+  .work-card:hover{background:var(--white);}
+  .copy-card{transition:background .3s ease, transform .15s ease;}
+  .copy-card:active{transform:scale(0.98);}
+  .copy-card.copied{background:var(--brass-soft) !important;}
+  .copy-card .copy-flash{
+    display:none;
+    font-size:0.72rem;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    color:var(--ink);
+    font-weight:600;
+    margin-top:6px;
+  }
+  .copy-card.copied .copy-flash{display:block;}
+  .work-tag{
+    font-size:0.72rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--slate);
+    font-weight:600;
+  }
+  .work-card h3{
+    font-size:1.2rem;
+    margin-top:16px;
+    font-weight:500;
+  }
+  .work-result{
+    margin-top:22px;
+    font-size:0.85rem;
+    color:var(--text-soft);
+    border-top:1px solid rgba(18,35,61,0.12);
+    padding-top:12px;
+  }
+  .work-result b{color:var(--brass);}
+
+  /* ===== TESTIMONIAL ===== */
+  .testimonial{
+    background:var(--ink);
+    color:var(--canvas);
+    padding:100px 0;
+    text-align:center;
+  }
+  .testimonial blockquote{
+    font-family:'Fraunces', serif;
+    font-size:clamp(1.5rem, 3vw, 2.2rem);
+    font-weight:300;
+    font-style:italic;
+    max-width:760px;
+    margin:0 auto 26px;
+    line-height:1.4;
+  }
+  .testimonial cite{
+    font-style:normal;
+    font-size:0.85rem;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--brass-soft);
+  }
+
+  /* ===== CONTACT ===== */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:60px;
+    align-items:center;
+  }
+  .contact-grid h2{
+    font-size:clamp(2rem, 4vw, 3rem);
+    line-height:1.15;
+  }
+  .contact-details{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  .contact-row{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px solid rgba(18,35,61,0.15);
+    padding-bottom:14px;
+    font-size:0.98rem;
+  }
+  .contact-row span:first-child{color:var(--text-soft);}
+  .contact-row span:last-child{color:var(--ink); font-weight:500;}
+  .cta-btn{
+    margin-top:8px;
+    display:inline-block;
+    background:var(--ink);
+    color:var(--canvas);
+    padding:16px 30px;
+    border-radius:2px;
+    font-size:0.92rem;
+    letter-spacing:0.03em;
+    transition:background .25s ease;
+    width:fit-content;
+  }
+  .cta-btn:hover{background:var(--brass);}
+
+  footer{
+    padding:34px 0;
+    border-top:1px solid rgba(18,35,61,0.1);
+    display:flex;
+    justify-content:space-between;
+    font-size:0.82rem;
+    color:var(--text-soft);
+  }
+
+  @media(max-width:860px){
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .hero-side{border-left:none; border-top:1px solid rgba(18,35,61,0.15); padding-left:0; padding-top:24px;}
+    .work-grid{grid-template-columns:1fr;}
+    #payment > .wrap > div[style*="repeat(4"]{grid-template-columns:1fr 1fr;}
+    .service-row{grid-template-columns:50px 1fr; }
+    .service-row p{grid-column:1/-1;}
+    .navlinks{
+      display:none;
+      position:absolute;
+      top:76px; left:0; right:0;
+      flex-direction:column;
+      gap:0;
+      background:var(--canvas);
+      border-bottom:1px solid rgba(18,35,61,0.1);
+      padding:8px 32px 20px;
+    }
+    .navlinks.open{display:flex;}
+    .navlinks a{padding:12px 0; border-bottom:1px solid rgba(18,35,61,0.08);}
+    .nav-toggle{display:flex !important;}
+    .nav-cta{display:none;}
+    .credentials{grid-template-columns:1fr;}
+  }
+
+  .nav-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding:8px;
+  }
+  .nav-toggle span{
+    width:22px; height:2px;
+    background:var(--ink);
+    display:block;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .signature-mark path{animation:none; stroke-dashoffset:0;}
+  }
+
+  :focus-visible{outline:2px solid var(--brass); outline-offset:3px;}
+
+  .whatsapp-float{
+    position:fixed;
+    bottom:24px; right:24px;
+    width:56px; height:56px;
+    background:#25D366;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,0.4);
+    z-index:90;
+    transition:transform .2s ease;
+  }
+  .whatsapp-float:hover{transform:scale(1.08);}
+  .whatsapp-float svg{width:28px; height:28px;}
+
+  /* ===== PREMIUM POLISH ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal.in-view{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  .cta-btn{
+    position:relative;
+    overflow:hidden;
+  }
+  .cta-btn::before{
+    content:'';
+    position:absolute;
+    top:0; left:-120%;
+    width:60%; height:100%;
+    background:linear-gradient(120deg, transparent, rgba(255,255,255,0.25), transparent);
+    transform:skewX(-20deg);
+    transition:left .6s ease;
+  }
+  .cta-btn:hover::before{left:130%;}
+
+  .work-card, .service-row{
+    transition:background .3s ease, transform .3s ease, box-shadow .3s ease;
+  }
+  .work-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 16px 30px -20px rgba(18,35,61,0.35);
+    z-index:1;
+    position:relative;
+  }
+
+  .nav-cta{position:relative; overflow:hidden;}
+
+  .eyebrow{position:relative;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .signature-mark path{animation:none; stroke-dashoffset:0;}
+    .reveal{opacity:1; transform:none; transition:none;}
+    .cta-btn::before{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div style="width:34px; height:34px; border-radius:50%; background:var(--ink); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+        <span style="font-family:'Fraunces',serif; font-size:0.85rem; color:var(--canvas); font-weight:600;">MP</span>
+      </div>
+      <div class="logo">Masud<span>.</span>Pervez</div>
+    </div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#payment">Book &amp; Pay</a>
+      <a href="#track">Track</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="tel:+8801880660422" class="nav-cta">Book a call</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Business &amp; Strategy Consultant</div>
+      <h1>Turning ambitious plans<br>into <em>working</em> businesses.</h1>
+      <svg class="signature-mark" viewBox="0 0 230 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M5 40 C 20 10, 35 10, 45 35 C 55 55, 65 20, 75 25 C 90 32, 95 45, 110 30 C 120 20, 130 45, 145 35 C 160 25, 170 40, 185 30 C 195 24, 205 30, 225 22"/>
+      </svg>
+    </div>
+    <div class="hero-side">
+      <p>I help founders and operations leaders in Chattogram and beyond fix what's slowing growth — strategy, operations, and execution, in that order.</p>
+      <div class="stat-row">
+        <div class="stat"><b>9</b><span>Years advising</span></div>
+        <div class="stat"><b>40+</b><span>Companies helped</span></div>
+        <div class="stat"><b>3.2x</b><span>Avg. revenue lift</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-portrait"></div>
+    <div class="about-text">
+      <div class="section-label" style="margin-bottom:24px;">
+        <span class="num">01</span>
+        <h2>About</h2>
+      </div>
+      <p>Most businesses don't fail from a bad idea — they stall from a plan that never got tested against reality.</p>
+      <p>I work directly with founders and small leadership teams to turn strategy into something you can actually execute this quarter, not next year. That means fewer slide decks, more decisions.</p>
+      <p>Before consulting, I spent six years running operations for a regional retail group, which is where I learned that the gap between a plan and a result is almost always operational, not strategic.</p>
+      <div class="credentials">
+        <div><b>MBA, Strategy</b><span>Institute of Business Administration</span></div>
+        <div><b>Certified Management Consultant</b><span>Institute of Management Consultants</span></div>
+        <div><b>Senior Consultant</b><span>Axis Overseas</span></div>
+        <div><b>Based in</b><span>Chattogram, Bangladesh</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num">02</span>
+      <h2>Services</h2>
+    </div>
+    <div class="services-list">
+      <div class="service-row">
+        <div class="idx">A</div>
+        <h3>Growth Strategy</h3>
+        <p>A clear-eyed audit of where you're losing time, money, or customers — followed by a prioritized 90-day plan built around your team's actual capacity.</p>
+      </div>
+      <div class="service-row">
+        <div class="idx">B</div>
+        <h3>Operations Design</h3>
+        <p>Process, systems, and reporting rebuilt around how the business really runs, so decisions stop depending on one person's memory.</p>
+      </div>
+      <div class="service-row">
+        <div class="idx">C</div>
+        <h3>Fractional Advisory</h3>
+        <p>Ongoing monthly support for founders who want a second set of eyes on major decisions without hiring a full-time executive.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<section id="work">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num">03</span>
+      <h2>Selected Work</h2>
+    </div>
+  </div>
+  <div class="wrap" style="padding:0;">
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="work-tag">Retail Group</div>
+        <h3>Inventory &amp; ops overhaul across 12 stores</h3>
+        <div class="work-result"><b>−31%</b> stockout rate in 4 months</div>
+      </div>
+      <div class="work-card">
+        <div class="work-tag">Logistics Startup</div>
+        <h3>Go-to-market strategy &amp; pricing reset</h3>
+        <div class="work-result"><b>2.4x</b> revenue within two quarters</div>
+      </div>
+      <div class="work-card">
+        <div class="work-tag">Family Manufacturing Co.</div>
+        <h3>Leadership structure &amp; succession plan</h3>
+        <div class="work-result"><b>18%</b> lower operating cost</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="testimonial">
+  <div class="wrap">
+    <blockquote>"Masud didn't hand us a strategy deck — he sat with our team until the plan actually fit how we work. Six months later, it still does."</blockquote>
+    <cite>— Managing Director, Regional Manufacturing Co.</cite>
+  </div>
+</div>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="section-label">
+        <span class="num">04</span>
+        <h2>Let's talk</h2>
+      </div>
+      <p style="color:var(--text-soft); max-width:44ch;">First conversations are free — 30 minutes to see whether there's a real fit before anything else.</p>
+      <a href="mailto:mp.nasif2000@gmail.com" class="cta-btn" style="margin-top:26px;">mp.nasif2000@gmail.com</a>
+    </div>
+    <div class="contact-details">
+      <div class="contact-row"><span>Phone</span><span>+880 1880-660422</span></div>
+      <div class="contact-row"><span>Location</span><span>Chattogram, Bangladesh</span></div>
+      <div class="contact-row"><span>Availability</span><span>Booking for Q1 2027</span></div>
+      <div class="contact-row"><span>LinkedIn</span><span>/in/masudpervez</span></div>
+      <div class="contact-row"><span>Facebook</span><span><a href="https://www.facebook.com/share/1ESHbbsGZH/" target="_blank" rel="noopener">facebook.com/masudpervez</a></span></div>
+      <div class="contact-row"><span>WhatsApp</span><span><a href="https://wa.me/8801880660422" target="_blank" rel="noopener">+880 1880-660422</a></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="payment">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num">05</span>
+      <h2>Book &amp; Pay</h2>
+    </div>
+    <p style="color:var(--text-soft); max-width:56ch; margin-top:-30px; margin-bottom:40px;">Secure your consultation slot with a booking fee of <b style="color:var(--ink);">৳500</b> via bKash, Nagad, Rocket, or bank transfer — then confirm below.</p>
+
+    <div class="service-row" style="grid-template-columns:80px 1fr; align-items:center;">
+      <div class="idx">1</div>
+      <div>
+        <h3 style="font-size:1.05rem;">Send Money</h3>
+        <p style="margin-top:6px;">Open your bKash / Nagad / Rocket app, choose <b>Send Money</b>, and pay ৳500 to one of the numbers below.</p>
+      </div>
+    </div>
+    <div class="service-row" style="grid-template-columns:80px 1fr; align-items:center;">
+      <div class="idx">2</div>
+      <div>
+        <h3 style="font-size:1.05rem;">Save the Transaction ID</h3>
+        <p style="margin-top:6px;">You'll get a Transaction ID (TrxID) after sending — keep it, you'll need it in the next step.</p>
+      </div>
+    </div>
+    <div class="service-row" style="grid-template-columns:80px 1fr; align-items:center;">
+      <div class="idx">3</div>
+      <div>
+        <h3 style="font-size:1.05rem;">Confirm Below</h3>
+        <p style="margin-top:6px;">Submit the form so your slot can be confirmed within 24 hours.</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:2px; background:rgba(18,35,61,0.12); margin:44px 0 50px;">
+      <button type="button" class="work-card copy-card" data-copy="01880660422" style="text-align:left; border:none; cursor:pointer; font-family:inherit; width:100%;">
+        <div class="work-tag">bKash</div>
+        <h3 style="font-size:1.4rem;">01880-660422</h3>
+        <div class="work-result">Personal — <b>Tap to copy</b></div>
+      </button>
+      <button type="button" class="work-card copy-card" data-copy="01880660422" style="text-align:left; border:none; cursor:pointer; font-family:inherit; width:100%;">
+        <div class="work-tag">Nagad</div>
+        <h3 style="font-size:1.4rem;">01880-660422</h3>
+        <div class="work-result">Personal — <b>Tap to copy</b></div>
+      </button>
+      <button type="button" class="work-card copy-card" data-copy="01880660422" style="text-align:left; border:none; cursor:pointer; font-family:inherit; width:100%;">
+        <div class="work-tag">Rocket</div>
+        <h3 style="font-size:1.4rem;">01880-660422</h3>
+        <div class="work-result">Personal — <b>Tap to copy</b></div>
+      </button>
+      <button type="button" class="work-card copy-card" data-copy="1063621340001" style="text-align:left; border:none; cursor:pointer; font-family:inherit; width:100%;">
+        <div class="work-tag">Bank Transfer</div>
+        <h3 style="font-size:1.05rem; line-height:1.3;">Masud Pervez<br>A/C: 1063621340001</h3>
+        <div class="work-result">BRAC Bank PLC — <b>Momin Road Br.</b><br>Routing: 060155261 · SWIFT: BRAKBDDH</div>
+      </button>
+    </div>
+
+    <form id="pay-form" style="display:grid; grid-template-columns:1fr 1fr; gap:18px 24px; margin-bottom:56px;">
+      <div>
+        <label for="pay-name" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Name</label>
+        <input id="pay-name" required type="text" placeholder="Your name" style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      </div>
+      <div>
+        <label for="pay-mobile" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Mobile Number</label>
+        <input id="pay-mobile" required type="tel" placeholder="01XXXXXXXXX" style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      </div>
+      <div>
+        <label for="pay-email" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Email (for receipt)</label>
+        <input id="pay-email" required type="email" placeholder="you@example.com" style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      </div>
+      <div>
+        <label for="pay-method" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Payment Method</label>
+        <select id="pay-method" required style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+          <option value="">Select one</option>
+          <option value="bKash">bKash</option>
+          <option value="Nagad">Nagad</option>
+          <option value="Rocket">Rocket</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+        </select>
+      </div>
+      <div>
+        <label for="pay-trxid" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Transaction ID / Bank Reference No.</label>
+        <input id="pay-trxid" required type="text" placeholder="e.g. 9F3K7X2LQ1" style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      </div>
+      <button type="submit" class="cta-btn" style="border:none; cursor:pointer; grid-column:1/-1; width:fit-content;">Confirm Booking</button>
+    </form>
+
+    <p id="pay-confirm" style="display:none; color:var(--ink); background:var(--canvas-warm); border:1px solid rgba(18,35,61,0.15); padding:16px 18px; border-radius:2px; font-size:0.92rem;">✓ Received — your booking will be confirmed by phone or email within 24 hours.</p>
+
+    <div id="pay-receipt" style="display:none; position:relative; background:var(--white); border:1px solid rgba(18,35,61,0.18); border-radius:2px; padding:0; max-width:480px; margin-top:20px; box-shadow:0 30px 60px -30px rgba(18,35,61,0.4); overflow:hidden;">
+
+      <!-- watermark -->
+      <div style="position:absolute; top:46%; left:50%; transform:translate(-50%,-50%) rotate(-18deg); font-family:'Fraunces',serif; font-size:3.2rem; font-weight:600; color:rgba(18,35,61,0.05); letter-spacing:0.05em; pointer-events:none; white-space:nowrap;">PAID</div>
+
+      <!-- top accent bar -->
+      <div style="height:5px; background:linear-gradient(90deg, var(--ink), var(--brass), var(--ink));"></div>
+
+      <div style="padding:36px 36px 30px; position:relative;" id="rc-capture">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:1px solid rgba(18,35,61,0.15); padding-bottom:22px; margin-bottom:22px;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <div style="width:46px; height:46px; border-radius:50%; background:var(--ink); display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 4px 10px rgba(18,35,61,0.3);">
+              <span style="font-family:'Fraunces',serif; font-size:1.15rem; color:var(--canvas); font-weight:600; letter-spacing:0.02em;">MP</span>
+            </div>
+            <div>
+              <div style="font-family:'Fraunces',serif; font-size:1.05rem; color:var(--ink); font-weight:600; line-height:1.2;">Masud Pervez</div>
+              <div style="font-size:0.72rem; color:var(--text-soft); letter-spacing:0.04em; text-transform:uppercase;">Consulting</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.68rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--brass); font-weight:600; border:1px solid var(--brass-soft); padding:4px 10px; border-radius:20px;">✓ Confirmed</div>
+          </div>
+        </div>
+
+        <div style="font-family:'Fraunces',serif; font-size:1.15rem; color:var(--ink); margin-bottom:18px;">Payment Receipt</div>
+
+        <table style="width:100%; font-size:0.92rem; border-collapse:collapse;">
+          <tr><td style="padding:7px 0; color:var(--text-soft);">Tracking No.</td><td style="padding:7px 0; text-align:right; font-weight:600; color:var(--brass);" id="rc-id"></td></tr>
+          <tr><td style="padding:7px 0; color:var(--text-soft);">Date Issued</td><td style="padding:7px 0; text-align:right; font-weight:500;" id="rc-date"></td></tr>
+          <tr><td style="padding:7px 0; color:var(--text-soft);">Name</td><td style="padding:7px 0; text-align:right; font-weight:500;" id="rc-name"></td></tr>
+          <tr><td style="padding:7px 0; color:var(--text-soft);">Mobile</td><td style="padding:7px 0; text-align:right; font-weight:500;" id="rc-mobile"></td></tr>
+          <tr><td style="padding:7px 0; color:var(--text-soft);">Email</td><td style="padding:7px 0; text-align:right; font-weight:500;" id="rc-email"></td></tr>
+          <tr><td style="padding:7px 0; color:var(--text-soft);">Method</td><td style="padding:7px 0; text-align:right; font-weight:500;" id="rc-method"></td></tr>
+          <tr><td style="padding:7px 0; color:var(--text-soft);">Transaction ID</td><td style="padding:7px 0; text-align:right; font-weight:500;" id="rc-trxid"></td></tr>
+        </table>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; border-top:2px solid var(--ink); margin-top:16px; padding-top:16px;">
+          <span style="color:var(--ink); font-weight:600; font-size:0.95rem;">Amount Paid</span>
+          <span style="font-family:'Fraunces',serif; font-size:1.6rem; color:var(--ink); font-weight:600;">৳500</span>
+        </div>
+
+        <div style="margin-top:26px; padding-top:16px; border-top:1px dashed rgba(18,35,61,0.2); font-size:0.76rem; color:var(--text-soft); text-align:center; letter-spacing:0.02em;">
+          Thank you for booking with Masud Pervez Consulting.<br>Confirmation follows within 24 hours.
+        </div>
+
+        <div style="display:flex; flex-direction:column; align-items:center; gap:6px; margin-top:22px;">
+          <div style="padding:8px; border:1px solid rgba(18,35,61,0.15); border-radius:4px; background:white;">
+            <img id="rc-qr" src="" alt="Receipt QR code" width="110" height="110" style="display:block;">
+          </div>
+          <span style="font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-soft);">Scan to verify receipt</span>
+        </div>
+      </div>
+
+      <div style="padding:0 36px 30px;">
+        <div style="display:flex; gap:10px; margin-top:6px;">
+          <button type="button" id="rc-download" class="cta-btn" style="border:none; cursor:pointer; flex:1;">Download as Image</button>
+          <a id="rc-whatsapp" href="#" target="_blank" rel="noopener" style="flex:1; display:flex; align-items:center; justify-content:center; gap:8px; background:#25D366; color:white; border-radius:2px; font-size:0.92rem; letter-spacing:0.03em;">
+            <svg viewBox="0 0 32 32" fill="white" width="16" height="16" xmlns="http://www.w3.org/2000/svg"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.362.687 4.564 1.872 6.418L4 29l7.77-1.84A11.94 11.94 0 0 0 16.001 27C22.63 27 28 21.627 28 15S22.63 3 16.001 3zm0 21.75c-1.99 0-3.85-.58-5.41-1.58l-.39-.24-4.61 1.09 1.11-4.49-.26-.41A9.71 9.71 0 0 1 5.25 15c0-5.93 4.82-10.75 10.75-10.75S26.75 9.07 26.75 15 21.93 24.75 16.001 24.75zm5.9-8.06c-.32-.16-1.9-.94-2.2-1.05-.29-.11-.5-.16-.72.16-.21.32-.82 1.05-1 1.26-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.87-1.76-2.19-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.53-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.67s1.15 3.1 1.31 3.31c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/></svg>
+            Notify via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="track">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num">06</span>
+      <h2>Track Your Booking</h2>
+    </div>
+    <p style="color:var(--text-soft); max-width:56ch; margin-top:-30px; margin-bottom:32px;">Enter the Tracking No. from your receipt to check your booking status.</p>
+
+    <div style="display:flex; gap:12px; max-width:480px; margin-bottom:20px;">
+      <input id="track-input" type="text" placeholder="e.g. MP-12345678" style="flex:1; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      <button type="button" id="track-btn" class="cta-btn" style="border:none; cursor:pointer;">Track</button>
+    </div>
+
+    <div id="track-result"></div>
+
+    <p style="color:var(--text-soft); font-size:0.8rem; max-width:56ch; margin-top:20px;">Note: tracking only works on the same device/browser used to make the booking, since booking records aren't stored on a shared server.</p>
+  </div>
+</section>
+
+<section id="feedback">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num">07</span>
+      <h2>Client Feedback</h2>
+    </div>
+    <p style="color:var(--text-soft); max-width:56ch; margin-top:-30px; margin-bottom:40px;">Leave your details and a short note — every submission is added to the table below.</p>
+
+    <form id="feedback-form" style="display:grid; grid-template-columns:1fr 1fr; gap:18px 24px; margin-bottom:56px;">
+      <div>
+        <label for="fb-name" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Name</label>
+        <input id="fb-name" required type="text" placeholder="Your name" style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      </div>
+      <div>
+        <label for="fb-mobile" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Mobile Number</label>
+        <input id="fb-mobile" required type="tel" placeholder="01XXXXXXXXX" style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      </div>
+      <div>
+        <label for="fb-email" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Email</label>
+        <input id="fb-email" required type="email" placeholder="you@example.com" style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      </div>
+      <div>
+        <label for="fb-desc" style="display:block; font-size:0.8rem; color:var(--text-soft); margin-bottom:6px;">Description / Feedback</label>
+        <input id="fb-desc" required type="text" placeholder="Your comment" style="width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2); border-radius:2px; background:var(--white); font-family:'Work Sans',sans-serif; font-size:0.95rem;">
+      </div>
+      <button type="submit" class="cta-btn" style="border:none; cursor:pointer; grid-column:1/-1; width:fit-content;">Add Feedback</button>
+    </form>
+
+    <p id="fb-confirm" style="display:none; color:var(--ink); background:var(--canvas-warm); border:1px solid rgba(18,35,61,0.15); padding:16px 18px; border-radius:2px; font-size:0.92rem;">✓ Thank you — your feedback has been submitted.</p>
+  </div>
+</section>
+
+<a href="https://wa.me/8801880660422" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.362.687 4.564 1.872 6.418L4 29l7.77-1.84A11.94 11.94 0 0 0 16.001 27C22.63 27 28 21.627 28 15S22.63 3 16.001 3zm0 21.75c-1.99 0-3.85-.58-5.41-1.58l-.39-.24-4.61 1.09 1.11-4.49-.26-.41A9.71 9.71 0 0 1 5.25 15c0-5.93 4.82-10.75 10.75-10.75S26.75 9.07 26.75 15 21.93 24.75 16.001 24.75zm5.9-8.06c-.32-.16-1.9-.94-2.2-1.05-.29-.11-.5-.16-.72.16-.21.32-.82 1.05-1 1.26-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.87-1.76-2.19-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.53-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.67s1.15 3.1 1.31 3.31c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.13-.29-.21-.61-.37z"/>
+  </svg>
+</a>
+
+<footer>
+  <div class="wrap" style="display:flex; justify-content:space-between; width:100%;">
+    <span>© 2026 Masud Pervez Consulting</span>
+    <span>Chattogram, Bangladesh</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cards = document.querySelectorAll('.copy-card');
+  cards.forEach(function(card){
+    card.addEventListener('click', function(){
+      var text = card.getAttribute('data-copy');
+      function flash(){
+        card.classList.add('copied');
+        var tag = card.querySelector('.work-tag');
+        var original = tag.textContent;
+        tag.textContent = 'Copied ✓';
+        setTimeout(function(){
+          card.classList.remove('copied');
+          tag.textContent = original;
+        }, 1400);
+      }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(flash).catch(function(){
+          fallbackCopy(text); flash();
+        });
+      }else{
+        fallbackCopy(text); flash();
+      }
+    });
+  });
+  function fallbackCopy(text){
+    var el = document.createElement('textarea');
+    el.value = text;
+    el.style.position = 'fixed';
+    el.style.opacity = '0';
+    document.body.appendChild(el);
+    el.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(el);
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var toggle = document.getElementById('nav-toggle');
+  var links = document.querySelector('.navlinks');
+  toggle.addEventListener('click', function(){
+    var isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  links.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var header = document.querySelector('header');
+  window.addEventListener('scroll', function(){
+    header.classList.toggle('scrolled', window.scrollY > 12);
+  }, {passive:true});
+
+  var targets = document.querySelectorAll('#about, #services, #work, #payment, #feedback, #contact');
+  targets.forEach(function(el){ el.classList.add('reveal'); });
+
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.12});
+    targets.forEach(function(el){ io.observe(el); });
+  }else{
+    targets.forEach(function(el){ el.classList.add('in-view'); });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var STORE_KEY = 'mp_feedback_entries';
+  var form = document.getElementById('feedback-form');
+  var confirmMsg = document.getElementById('fb-confirm');
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function save(entries){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(entries)); }catch(e){}
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var entry = {
+      name: document.getElementById('fb-name').value.trim(),
+      mobile: document.getElementById('fb-mobile').value.trim(),
+      email: document.getElementById('fb-email').value.trim(),
+      description: document.getElementById('fb-desc').value.trim(),
+      submitted: new Date().toISOString()
+    };
+    if(!entry.name || !entry.mobile || !entry.email || !entry.description) return;
+    var entries = load();
+    entries.push(entry);
+    save(entries);
+
+    sendToSheet({
+      type: 'Feedback',
+      name: entry.name,
+      mobile: entry.mobile,
+      email: entry.email,
+      message: entry.description
+    });
+
+    form.reset();
+    confirmMsg.style.display = 'block';
+    form.style.display = 'none';
+  });
+})();
+</script>
+
+<script>
+  // Fill this in once your Google Apps Script Web App is deployed.
+  // Leave empty ('') to skip sheet sync.
+  var SHEETS_WEBHOOK_URL = '';
+
+  function sendToSheet(payload){
+    if(!SHEETS_WEBHOOK_URL) return;
+    fetch(SHEETS_WEBHOOK_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify(payload)
+    }).catch(function(err){ console.error('Sheet sync failed:', err); });
+  }
+</script>
+
+<script>
+(function(){
+  if(window.emailjs){
+    emailjs.init({ publicKey: 'bpqPWq3tnBYZjgfGO' });
+  }
+})();
+</script>
+
+<script>
+(function(){
+  var STORE_KEY = 'mp_payment_entries';
+  var form = document.getElementById('pay-form');
+  var confirmMsg = document.getElementById('pay-confirm');
+  var receiptBox = document.getElementById('pay-receipt');
+
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function save(entries){
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(entries)); }catch(e){}
+  }
+  function makeReceiptId(){
+    return 'MP-' + Date.now().toString().slice(-8);
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var now = new Date();
+    var scheduleText = now.toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'});
+    var entry = {
+      name: document.getElementById('pay-name').value.trim(),
+      mobile: document.getElementById('pay-mobile').value.trim(),
+      email: document.getElementById('pay-email').value.trim(),
+      method: document.getElementById('pay-method').value.trim(),
+      trxid: document.getElementById('pay-trxid').value.trim(),
+      schedule: scheduleText,
+      status: 'Pending Confirmation',
+      submitted: now.toISOString(),
+      receiptId: makeReceiptId()
+    };
+    if(!entry.name || !entry.mobile || !entry.email || !entry.method || !entry.trxid) return;
+    var entries = load();
+    entries.push(entry);
+    save(entries);
+
+    // populate receipt
+    document.getElementById('rc-id').textContent = entry.receiptId;
+    document.getElementById('rc-date').textContent = new Date(entry.submitted).toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'});
+    document.getElementById('rc-name').textContent = entry.name;
+    document.getElementById('rc-mobile').textContent = entry.mobile;
+    document.getElementById('rc-email').textContent = entry.email;
+    document.getElementById('rc-method').textContent = entry.method;
+    document.getElementById('rc-trxid').textContent = entry.trxid;
+
+    var qrData = 'Tracking: ' + entry.receiptId + ' | Name: ' + entry.name + ' | Amount: ৳500 | TrxID: ' + entry.trxid + ' | Slot: ' + entry.schedule;
+    var qrImg = document.getElementById('rc-qr');
+    qrImg.crossOrigin = 'anonymous';
+    qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=0&data=' + encodeURIComponent(qrData);
+
+    form.reset();
+    form.style.display = 'none';
+    confirmMsg.style.display = 'block';
+    confirmMsg.textContent = '✓ Received — your receipt is below. Your Tracking No. is ' + entry.receiptId + '. A confirmation call/message will follow within 24 hours.';
+    receiptBox.style.display = 'block';
+
+    // Sync this booking to Google Sheets
+    sendToSheet({
+      type: 'Booking',
+      receiptId: entry.receiptId,
+      name: entry.name,
+      mobile: entry.mobile,
+      email: entry.email,
+      method: entry.method,
+      trxid: entry.trxid,
+      schedule: entry.schedule,
+      amount: '500'
+    });
+
+    // Send receipt email via EmailJS
+    if(window.emailjs){
+      emailjs.send('Invoice', 'template_vzjnjf9', {
+        to_name: entry.name,
+        to_email: entry.email,
+        receipt_id: entry.receiptId,
+        date: document.getElementById('rc-date').textContent,
+        mobile: entry.mobile,
+        method: entry.method,
+        trxid: entry.trxid,
+        schedule: entry.schedule,
+        amount: '500'
+      }).then(function(){
+        console.log('Receipt email sent');
+      }).catch(function(err){
+        console.error('Receipt email failed:', err);
+      });
+    }
+
+    function captureReceiptImage(callback){
+      var target = document.getElementById('rc-capture');
+      if(!window.html2canvas){ callback(null); return; }
+      var qrImg = document.getElementById('rc-qr');
+      function render(){
+        html2canvas(target, {backgroundColor:'#ffffff', scale:2, useCORS:true}).then(function(canvas){
+          canvas.toBlob(function(blob){ callback(blob); }, 'image/png');
+        }).catch(function(){ callback(null); });
+      }
+      if(qrImg && !qrImg.complete){
+        qrImg.onload = render;
+        qrImg.onerror = render;
+      }else{
+        render();
+      }
+    }
+
+    document.getElementById('rc-download').onclick = function(btnEv){
+      var btn = btnEv.target;
+      var originalLabel = btn.textContent;
+      btn.textContent = 'Generating…';
+      captureReceiptImage(function(blob){
+        btn.textContent = originalLabel;
+        if(!blob) return;
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = entry.receiptId + '-receipt.png';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    };
+
+    // WhatsApp: download the receipt image, then open a prefilled chat
+    // asking the client to attach the image (WhatsApp's click-to-chat
+    // link only supports prefilled text, not auto-attached media).
+    document.getElementById('rc-whatsapp').onclick = function(ev){
+      ev.preventDefault();
+      var link = ev.currentTarget;
+      captureReceiptImage(function(blob){
+        if(blob){
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = entry.receiptId + '-receipt.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+        }
+        var waText =
+          '*PAYMENT RECEIPT*\n' +
+          '_Masud Pervez Consulting_\n' +
+          '-------------------------\n\n' +
+          '*Status:* Confirmed\n' +
+          '*Receipt No:* ' + entry.receiptId + '\n' +
+          '*Date:* ' + document.getElementById('rc-date').textContent + '\n\n' +
+          '*Client Details*\n' +
+          'Name: ' + entry.name + '\n' +
+          'Mobile: ' + entry.mobile + '\n' +
+          'Email: ' + entry.email + '\n\n' +
+          '*Payment Details*\n' +
+          'Method: ' + entry.method + '\n' +
+          'Transaction ID: ' + entry.trxid + '\n' +
+          'Amount Paid: Tk 500\n\n' +
+          '-------------------------\n' +
+          'Receipt image downloaded — please attach it here before sending.\n\n' +
+          'Please confirm my consultation booking. Thank you!';
+        window.open('https://wa.me/8801880660422?text=' + encodeURIComponent(waText), '_blank');
+      });
+    };
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('track-btn');
+  var input = document.getElementById('track-input');
+  var result = document.getElementById('track-result');
+  if(!btn) return;
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function lookup(){
+    var q = input.value.trim().toUpperCase();
+    result.innerHTML = '';
+    if(!q){ return; }
+    var entries = [];
+    try{ entries = JSON.parse(localStorage.getItem('mp_payment_entries') || '[]'); }catch(e){}
+    var found = entries.find(function(e){ return (e.receiptId || '').toUpperCase() === q; });
+    if(found){
+      result.innerHTML =
+        '<div style="background:var(--canvas-warm); border:1px solid rgba(18,35,61,0.15); border-radius:2px; padding:20px 22px; max-width:480px;">' +
+          '<div style="font-family:\'Fraunces\',serif; font-size:1.05rem; color:var(--ink); margin-bottom:10px;">Booking Found ✓</div>' +
+          '<div style="font-size:0.9rem; line-height:1.9; color:var(--text);">' +
+            '<b>Tracking No.:</b> ' + escapeHtml(found.receiptId) + '<br>' +
+            '<b>Name:</b> ' + escapeHtml(found.name) + '<br>' +
+            '<b>Status:</b> <span style="color:var(--brass); font-weight:600;">' + escapeHtml(found.status || 'Pending Confirmation') + '</span><br>' +
+            '<b>Submitted:</b> ' + escapeHtml(found.schedule || '—') +
+          '</div>' +
+        '</div>';
+    }else{
+      result.innerHTML =
+        '<div style="background:var(--white); border:1px solid rgba(18,35,61,0.15); border-radius:2px; padding:18px 20px; max-width:480px; color:var(--text-soft); font-size:0.9rem;">' +
+          'No booking found with that Tracking No. on this device. If you booked from a different device, please contact us on WhatsApp for status.' +
+        '</div>';
+    }
+  }
+
+  btn.addEventListener('click', lookup);
+  input.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') lookup(); });
+})();
+</script>
+</body>
+</html>

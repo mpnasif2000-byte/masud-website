@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Masud Pervez Consulting</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12233D;
+    --canvas:#F7F5F0;
+    --canvas-warm:#EFEAE0;
+    --brass:#B08D57;
+    --brass-soft:#D9C9A8;
+    --slate:#3D5A80;
+    --text:#1B1B18;
+    --text-soft:#5B5B54;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--canvas);
+    color:var(--text);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,.display{font-family:'Fraunces',serif; color:var(--ink);}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  header{
+    background:var(--ink);
+    color:var(--canvas);
+    padding:28px 0;
+  }
+  header .wrap{display:flex; justify-content:space-between; align-items:center;}
+  header h1{color:var(--canvas); font-size:1.3rem; font-weight:500;}
+  header span{color:var(--brass-soft); font-size:0.8rem; letter-spacing:0.04em;}
+
+  main{padding:36px 0 60px;}
+
+  #gate{
+    max-width:360px;
+    margin:80px auto;
+    background:var(--white);
+    border:1px solid rgba(18,35,61,0.15);
+    border-radius:4px;
+    padding:32px;
+    text-align:center;
+  }
+  #gate h2{font-size:1.2rem; margin-bottom:8px;}
+  #gate p{color:var(--text-soft); font-size:0.85rem; margin-bottom:20px;}
+  #gate input{
+    width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2);
+    border-radius:2px; font-family:inherit; font-size:0.95rem; margin-bottom:14px;
+  }
+  #gate button, .btn{
+    background:var(--ink); color:var(--canvas); border:none; padding:12px 20px;
+    border-radius:2px; font-family:inherit; font-size:0.9rem; cursor:pointer; letter-spacing:0.02em;
+  }
+  #gate button:hover, .btn:hover{background:var(--brass);}
+  #gate-error{color:#b23b3b; font-size:0.8rem; margin-top:10px; display:none;}
+
+  .section-head{
+    display:flex; justify-content:space-between; align-items:center;
+    margin:36px 0 16px;
+  }
+  .section-head h2{font-size:1.3rem;}
+  .count-pill{
+    background:var(--canvas-warm); color:var(--ink); font-size:0.78rem;
+    padding:4px 12px; border-radius:20px; font-weight:600;
+  }
+
+  .table-wrap{
+    background:var(--white); border:1px solid rgba(18,35,61,0.15);
+    border-radius:4px; overflow-x:auto;
+  }
+  table{width:100%; border-collapse:collapse; font-size:0.86rem; white-space:nowrap;}
+  th{
+    text-align:left; padding:12px 14px; background:var(--canvas-warm);
+    color:var(--ink); font-weight:600; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.04em;
+    position:sticky; top:0;
+  }
+  td{padding:12px 14px; border-top:1px solid rgba(18,35,61,0.08); color:var(--text);}
+  tr:hover td{background:rgba(176,141,87,0.05);}
+  .empty-note{padding:28px; text-align:center; color:var(--text-soft); font-size:0.9rem;}
+
+  .toolbar{display:flex; gap:10px; align-items:center;}
+  .badge-pending{color:var(--brass); font-weight:600;}
+
+  .limit-note{
+    background:var(--canvas-warm); border:1px solid rgba(18,35,61,0.15);
+    border-radius:4px; padding:14px 18px; font-size:0.82rem; color:var(--text-soft);
+    margin-bottom:8px;
+  }
+
+  @media(max-width:700px){
+    header .wrap{flex-direction:column; align-items:flex-start; gap:6px;}
+    .section-head{flex-direction:column; align-items:flex-start; gap:8px;}
+  }
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <h2>Admin Access</h2>
+  <p>Enter the passcode to view bookings and feedback.</p>
+  <input type="password" id="gate-pass" placeholder="Passcode">
+  <button onclick="checkPass()">Enter</button>
+  <div id="gate-error">Incorrect passcode.</div>
+</div>
+
+<div id="dashboard" style="display:none;">
+  <header>
+    <div class="wrap">
+      <h1>Masud Pervez — Admin Dashboard</h1>
+      <span>Bookings &amp; Feedback</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="limit-note">
+        Note: this shows data stored in this browser's local storage only. Records submitted from other devices/browsers won't appear here until Google Sheets sync is connected.
+      </div>
+
+      <div class="section-head">
+        <h2>Bookings <span class="count-pill" id="booking-count">0</span></h2>
+        <div class="toolbar">
+          <button class="btn" onclick="exportCSV('bookings')">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="booking-table">
+          <thead>
+            <tr>
+              <th>Submitted</th><th>Tracking No</th><th>Name</th><th>Mobile</th>
+              <th>Email</th><th>Method</th><th>Trx ID</th><th>Amount</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="booking-tbody"></tbody>
+        </table>
+        <div id="booking-empty" class="empty-note" style="display:none;">No bookings recorded on this device yet.</div>
+      </div>
+
+      <div class="section-head">
+        <h2>Feedback <span class="count-pill" id="feedback-count">0</span></h2>
+        <div class="toolbar">
+          <button class="btn" onclick="exportCSV('feedback')">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="feedback-table">
+          <thead>
+            <tr><th>Name</th><th>Mobile</th><th>Email</th><th>Message</th></tr>
+          </thead>
+          <tbody id="feedback-tbody"></tbody>
+        </table>
+        <div id="feedback-empty" class="empty-note" style="display:none;">No feedback recorded on this device yet.</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+  var PASSCODE = 'masud2026'; // change this to whatever you like
+
+  function checkPass(){
+    var val = document.getElementById('gate-pass').value;
+    if(val === PASSCODE){
+      document.getElementById('gate').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      sessionStorage.setItem('mp_admin_ok', '1');
+      render();
+    }else{
+      document.getElementById('gate-error').style.display = 'block';
+    }
+  }
+  document.getElementById('gate-pass').addEventListener('keydown', function(ev){
+    if(ev.key === 'Enter') checkPass();
+  });
+  if(sessionStorage.getItem('mp_admin_ok') === '1'){
+    document.getElementById('gate').style.display = 'none';
+    document.getElementById('dashboard').style.display = 'block';
+    render();
+  }
+
+  function escapeHtml(str){
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  function loadEntries(key){
+    try{ return JSON.parse(localStorage.getItem(key) || '[]'); }
+    catch(e){ return []; }
+  }
+
+  function render(){
+    var bookings = loadEntries('mp_payment_entries').slice().reverse();
+    var feedback = loadEntries('mp_feedback_entries').slice().reverse();
+
+    document.getElementById('booking-count').textContent = bookings.length;
+    document.getElementById('feedback-count').textContent = feedback.length;
+
+    var bTbody = document.getElementById('booking-tbody');
+    bTbody.innerHTML = '';
+    if(bookings.length === 0){
+      document.getElementById('booking-empty').style.display = 'block';
+    }else{
+      document.getElementById('booking-empty').style.display = 'none';
+      bookings.forEach(function(b){
+        var tr = document.createElement('tr');
+        var submitted = b.submitted ? new Date(b.submitted).toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'}) : '';
+        tr.innerHTML =
+          '<td>' + escapeHtml(submitted) + '</td>' +
+          '<td>' + escapeHtml(b.receiptId) + '</td>' +
+          '<td>' + escapeHtml(b.name) + '</td>' +
+          '<td>' + escapeHtml(b.mobile) + '</td>' +
+          '<td>' + escapeHtml(b.email) + '</td>' +
+          '<td>' + escapeHtml(b.method) + '</td>' +
+          '<td>' + escapeHtml(b.trxid) + '</td>' +
+          '<td>Tk 500</td>' +
+          '<td class="badge-pending">' + escapeHtml(b.status || 'Pending Confirmation') + '</td>';
+        bTbody.appendChild(tr);
+      });
+    }
+
+    var fTbody = document.getElementById('feedback-tbody');
+    fTbody.innerHTML = '';
+    if(feedback.length === 0){
+      document.getElementById('feedback-empty').style.display = 'block';
+    }else{
+      document.getElementById('feedback-empty').style.display = 'none';
+      feedback.forEach(function(f){
+        var tr = document.createElement('tr');
+        tr.innerHTML =
+          '<td>' + escapeHtml(f.name) + '</td>' +
+          '<td>' + escapeHtml(f.mobile) + '</td>' +
+          '<td>' + escapeHtml(f.email) + '</td>' +
+          '<td>' + escapeHtml(f.description) + '</td>';
+        fTbody.appendChild(tr);
+      });
+    }
+  }
+
+  function exportCSV(type){
+    var rows, headers, filename;
+    if(type === 'bookings'){
+      var bookings = loadEntries('mp_payment_entries');
+      headers = ['Submitted','TrackingNo','Name','Mobile','Email','Method','TrxID','Amount','Status'];
+      rows = bookings.map(function(b){
+        return [
+          b.submitted || '', b.receiptId || '', b.name || '', b.mobile || '',
+          b.email || '', b.method || '', b.trxid || '', '500', b.status || ''
+        ];
+      });
+      filename = 'bookings.csv';
+    }else{
+      var feedback = loadEntries('mp_feedback_entries');
+      headers = ['Name','Mobile','Email','Message'];
+      rows = feedback.map(function(f){
+        return [f.name || '', f.mobile || '', f.email || '', f.description || ''];
+      });
+      filename = 'feedback.csv';
+    }
+    var csv = headers.join(',') + '\n' + rows.map(function(r){
+      return r.map(function(v){
+        var s = String(v).replace(/"/g, '""');
+        return '"' + s + '"';
+      }).join(',');
+    }).join('\n');
+    var blob = new Blob([csv], {type:'text/csv'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+</script>
+</body>
+</html>

@@ -849,7 +849,7 @@
 
     <div id="track-result"></div>
 
-    <p style="color:var(--text-soft); font-size:0.8rem; max-width:56ch; margin-top:20px;">Note: tracking only works on the same device/browser used to make the booking, since booking records aren't stored on a shared server.</p>
+
   </div>
 </section>
 
@@ -1025,7 +1025,7 @@
 <script>
   // Fill this in once your Google Apps Script Web App is deployed.
   // Leave empty ('') to skip sheet sync.
-  var SHEETS_WEBHOOK_URL = '';
+  var SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyTrWn7SFK1ltvFlzUpM8XkupioKwAuT9W8ZlsDRR_YpyoLjBSPumKa_M6hgu2h1FZn3Q/exec';
 
   function sendToSheet(payload){
     if(!SHEETS_WEBHOOK_URL) return;
@@ -1230,26 +1230,45 @@
     var q = input.value.trim().toUpperCase();
     result.innerHTML = '';
     if(!q){ return; }
-    var entries = [];
-    try{ entries = JSON.parse(localStorage.getItem('mp_payment_entries') || '[]'); }catch(e){}
-    var found = entries.find(function(e){ return (e.receiptId || '').toUpperCase() === q; });
-    if(found){
-      result.innerHTML =
-        '<div style="background:var(--canvas-warm); border:1px solid rgba(18,35,61,0.15); border-radius:2px; padding:20px 22px; max-width:480px;">' +
-          '<div style="font-family:\'Fraunces\',serif; font-size:1.05rem; color:var(--ink); margin-bottom:10px;">Booking Found ✓</div>' +
-          '<div style="font-size:0.9rem; line-height:1.9; color:var(--text);">' +
-            '<b>Tracking No.:</b> ' + escapeHtml(found.receiptId) + '<br>' +
-            '<b>Name:</b> ' + escapeHtml(found.name) + '<br>' +
-            '<b>Status:</b> <span style="color:var(--brass); font-weight:600;">' + escapeHtml(found.status || 'Pending Confirmation') + '</span><br>' +
-            '<b>Submitted:</b> ' + escapeHtml(found.schedule || '—') +
-          '</div>' +
-        '</div>';
-    }else{
+
+    if(!SHEETS_WEBHOOK_URL){
       result.innerHTML =
         '<div style="background:var(--white); border:1px solid rgba(18,35,61,0.15); border-radius:2px; padding:18px 20px; max-width:480px; color:var(--text-soft); font-size:0.9rem;">' +
-          'No booking found with that Tracking No. on this device. If you booked from a different device, please contact us on WhatsApp for status.' +
+          'Tracking is not connected yet.' +
         '</div>';
+      return;
     }
+
+    result.innerHTML =
+      '<div style="color:var(--text-soft); font-size:0.9rem;">Searching…</div>';
+
+    fetch(SHEETS_WEBHOOK_URL + '?action=track&tracking=' + encodeURIComponent(q))
+      .then(function(res){ return res.json(); })
+      .then(function(data){
+        if(data.found){
+          result.innerHTML =
+            '<div style="background:var(--canvas-warm); border:1px solid rgba(18,35,61,0.15); border-radius:2px; padding:20px 22px; max-width:480px;">' +
+              '<div style="font-family:\'Fraunces\',serif; font-size:1.05rem; color:var(--ink); margin-bottom:10px;">Booking Found ✓</div>' +
+              '<div style="font-size:0.9rem; line-height:1.9; color:var(--text);">' +
+                '<b>Tracking No.:</b> ' + escapeHtml(data.trackingNo) + '<br>' +
+                '<b>Name:</b> ' + escapeHtml(data.name) + '<br>' +
+                '<b>Status:</b> <span style="color:var(--brass); font-weight:600;">' + escapeHtml(data.status || 'Pending') + '</span><br>' +
+                '<b>Submitted:</b> ' + escapeHtml(data.submittedAt || '—') +
+              '</div>' +
+            '</div>';
+        }else{
+          result.innerHTML =
+            '<div style="background:var(--white); border:1px solid rgba(18,35,61,0.15); border-radius:2px; padding:18px 20px; max-width:480px; color:var(--text-soft); font-size:0.9rem;">' +
+              'No booking found with that Tracking No. Please double-check it or contact us on WhatsApp.' +
+            '</div>';
+        }
+      })
+      .catch(function(){
+        result.innerHTML =
+          '<div style="background:var(--white); border:1px solid rgba(18,35,61,0.15); border-radius:2px; padding:18px 20px; max-width:480px; color:var(--text-soft); font-size:0.9rem;">' +
+            'Could not check status right now. Please try again in a moment.' +
+          '</div>';
+      });
   }
 
   btn.addEventListener('click', lookup);

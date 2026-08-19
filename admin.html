@@ -27,44 +27,58 @@
     line-height:1.6;
   }
   h1,h2,.display{font-family:'Fraunces',serif; color:var(--ink);}
-  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+  .wrap{max-width:1200px; margin:0 auto; padding:0 24px;}
 
   header{
     background:var(--ink);
     color:var(--canvas);
-    padding:28px 0;
+    padding:24px 0;
   }
   header .wrap{display:flex; justify-content:space-between; align-items:center;}
-  header h1{color:var(--canvas); font-size:1.3rem; font-weight:500;}
-  header span{color:var(--brass-soft); font-size:0.8rem; letter-spacing:0.04em;}
+  header h1{color:var(--canvas); font-size:1.25rem; font-weight:500;}
+  header span{color:var(--brass-soft); font-size:0.78rem; letter-spacing:0.04em;}
+  .logout-btn{
+    background:transparent; border:1px solid rgba(247,245,240,0.3); color:var(--canvas);
+    padding:8px 16px; border-radius:2px; font-family:inherit; font-size:0.82rem; cursor:pointer;
+  }
+  .logout-btn:hover{background:rgba(247,245,240,0.1);}
 
   main{padding:36px 0 60px;}
 
   #gate{
-    max-width:360px;
-    margin:80px auto;
+    max-width:380px;
+    margin:100px auto;
     background:var(--white);
     border:1px solid rgba(18,35,61,0.15);
     border-radius:4px;
-    padding:32px;
-    text-align:center;
+    padding:36px;
   }
-  #gate h2{font-size:1.2rem; margin-bottom:8px;}
-  #gate p{color:var(--text-soft); font-size:0.85rem; margin-bottom:20px;}
+  #gate h2{font-size:1.2rem; margin-bottom:6px; text-align:center;}
+  #gate p{color:var(--text-soft); font-size:0.85rem; margin-bottom:22px; text-align:center;}
+  #gate label{display:block; font-size:0.78rem; color:var(--text-soft); margin-bottom:6px;}
   #gate input{
     width:100%; padding:12px 14px; border:1px solid rgba(18,35,61,0.2);
-    border-radius:2px; font-family:inherit; font-size:0.95rem; margin-bottom:14px;
+    border-radius:2px; font-family:inherit; font-size:0.95rem; margin-bottom:16px;
   }
-  #gate button, .btn{
-    background:var(--ink); color:var(--canvas); border:none; padding:12px 20px;
-    border-radius:2px; font-family:inherit; font-size:0.9rem; cursor:pointer; letter-spacing:0.02em;
+  #gate button{
+    width:100%; background:var(--ink); color:var(--canvas); border:none; padding:13px 20px;
+    border-radius:2px; font-family:inherit; font-size:0.92rem; cursor:pointer; letter-spacing:0.02em;
   }
-  #gate button:hover, .btn:hover{background:var(--brass);}
-  #gate-error{color:#b23b3b; font-size:0.8rem; margin-top:10px; display:none;}
+  #gate button:hover{background:var(--brass);}
+  #gate button:disabled{opacity:0.6; cursor:default;}
+  #gate-error{color:#b23b3b; font-size:0.82rem; margin-top:12px; text-align:center; display:none;}
+
+  .btn{
+    background:var(--ink); color:var(--canvas); border:none; padding:10px 18px;
+    border-radius:2px; font-family:inherit; font-size:0.85rem; cursor:pointer; letter-spacing:0.02em;
+  }
+  .btn:hover{background:var(--brass);}
+  .btn:disabled{opacity:0.5; cursor:default;}
 
   .section-head{
     display:flex; justify-content:space-between; align-items:center;
-    margin:36px 0 16px;
+    margin:0 0 16px;
+    flex-wrap:wrap; gap:12px;
   }
   .section-head h2{font-size:1.3rem;}
   .count-pill{
@@ -76,114 +90,151 @@
     background:var(--white); border:1px solid rgba(18,35,61,0.15);
     border-radius:4px; overflow-x:auto;
   }
-  table{width:100%; border-collapse:collapse; font-size:0.86rem; white-space:nowrap;}
+  table{width:100%; border-collapse:collapse; font-size:0.85rem; white-space:nowrap;}
   th{
     text-align:left; padding:12px 14px; background:var(--canvas-warm);
-    color:var(--ink); font-weight:600; font-size:0.76rem; text-transform:uppercase; letter-spacing:0.04em;
-    position:sticky; top:0;
+    color:var(--ink); font-weight:600; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.04em;
   }
   td{padding:12px 14px; border-top:1px solid rgba(18,35,61,0.08); color:var(--text);}
   tr:hover td{background:rgba(176,141,87,0.05);}
-  .empty-note{padding:28px; text-align:center; color:var(--text-soft); font-size:0.9rem;}
+  .empty-note, .loading-note{padding:32px; text-align:center; color:var(--text-soft); font-size:0.9rem;}
 
-  .toolbar{display:flex; gap:10px; align-items:center;}
-  .badge-pending{color:var(--brass); font-weight:600;}
+  select.status-select{
+    padding:6px 10px; border:1px solid rgba(18,35,61,0.2); border-radius:2px;
+    font-family:inherit; font-size:0.82rem; background:var(--white); color:var(--text);
+  }
 
-  .limit-note{
-    background:var(--canvas-warm); border:1px solid rgba(18,35,61,0.15);
-    border-radius:4px; padding:14px 18px; font-size:0.82rem; color:var(--text-soft);
-    margin-bottom:8px;
+  #refresh-error{
+    display:none; background:#f3dede; color:#a33a3a; border-radius:4px;
+    padding:12px 16px; margin-bottom:16px; font-size:0.85rem;
   }
 
   @media(max-width:700px){
-    header .wrap{flex-direction:column; align-items:flex-start; gap:6px;}
-    .section-head{flex-direction:column; align-items:flex-start; gap:8px;}
+    header .wrap{flex-direction:column; align-items:flex-start; gap:10px;}
   }
 </style>
 </head>
 <body>
 
 <div id="gate">
-  <h2>Admin Access</h2>
-  <p>Enter the passcode to view bookings and feedback.</p>
-  <input type="password" id="gate-pass" placeholder="Passcode">
-  <button onclick="checkPass()">Enter</button>
-  <div id="gate-error">Incorrect passcode.</div>
+  <h2>Admin Login</h2>
+  <p>Masud Pervez Consulting — Bookings Dashboard</p>
+  <label for="gate-user">Admin ID</label>
+  <input type="text" id="gate-user" autocomplete="username">
+  <label for="gate-pass">Password</label>
+  <input type="password" id="gate-pass" autocomplete="current-password">
+  <button id="gate-btn">Log in</button>
+  <div id="gate-error"></div>
 </div>
 
 <div id="dashboard" style="display:none;">
   <header>
     <div class="wrap">
-      <h1>Masud Pervez — Admin Dashboard</h1>
-      <span>Bookings &amp; Feedback</span>
+      <div>
+        <h1>Masud Pervez — Admin Dashboard</h1>
+        <span>Live bookings from Google Sheets</span>
+      </div>
+      <button class="logout-btn" id="logout-btn">Log out</button>
     </div>
   </header>
 
   <main>
     <div class="wrap">
-      <div class="limit-note">
-        Note: this shows data stored in this browser's local storage only. Records submitted from other devices/browsers won't appear here until Google Sheets sync is connected.
-      </div>
+      <div id="refresh-error"></div>
 
       <div class="section-head">
         <h2>Bookings <span class="count-pill" id="booking-count">0</span></h2>
-        <div class="toolbar">
-          <button class="btn" onclick="exportCSV('bookings')">Export CSV</button>
+        <div style="display:flex; gap:10px;">
+          <button class="btn" id="refresh-btn">Refresh</button>
+          <button class="btn" id="export-btn">Export CSV</button>
         </div>
       </div>
+
       <div class="table-wrap">
         <table id="booking-table">
           <thead>
             <tr>
-              <th>Submitted</th><th>Tracking No</th><th>Name</th><th>Mobile</th>
+              <th>Submitted</th><th>Type</th><th>Tracking No</th><th>Name</th><th>Mobile</th>
               <th>Email</th><th>Method</th><th>Trx ID</th><th>Amount</th><th>Status</th>
             </tr>
           </thead>
           <tbody id="booking-tbody"></tbody>
         </table>
-        <div id="booking-empty" class="empty-note" style="display:none;">No bookings recorded on this device yet.</div>
-      </div>
-
-      <div class="section-head">
-        <h2>Feedback <span class="count-pill" id="feedback-count">0</span></h2>
-        <div class="toolbar">
-          <button class="btn" onclick="exportCSV('feedback')">Export CSV</button>
-        </div>
-      </div>
-      <div class="table-wrap">
-        <table id="feedback-table">
-          <thead>
-            <tr><th>Name</th><th>Mobile</th><th>Email</th><th>Message</th></tr>
-          </thead>
-          <tbody id="feedback-tbody"></tbody>
-        </table>
-        <div id="feedback-empty" class="empty-note" style="display:none;">No feedback recorded on this device yet.</div>
+        <div id="loading-note" class="loading-note">Loading bookings…</div>
+        <div id="booking-empty" class="empty-note" style="display:none;">No bookings yet.</div>
       </div>
     </div>
   </main>
 </div>
 
 <script>
-  var PASSCODE = 'masud2026'; // change this to whatever you like
+  var WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyTrWn7SFK1ltvFlzUpM8XkupioKwAuT9W8ZlsDRR_YpyoLjBSPumKa_M6hgu2h1FZn3Q/exec';
+  var STATUS_OPTIONS = ['Pending','Payment Review','Confirmed','Processing','Completed','Cancelled'];
 
-  function checkPass(){
-    var val = document.getElementById('gate-pass').value;
-    if(val === PASSCODE){
-      document.getElementById('gate').style.display = 'none';
-      document.getElementById('dashboard').style.display = 'block';
-      sessionStorage.setItem('mp_admin_ok', '1');
-      render();
-    }else{
-      document.getElementById('gate-error').style.display = 'block';
-    }
+  var gate = document.getElementById('gate');
+  var dashboard = document.getElementById('dashboard');
+  var gateBtn = document.getElementById('gate-btn');
+  var gateError = document.getElementById('gate-error');
+  var userInput = document.getElementById('gate-user');
+  var passInput = document.getElementById('gate-pass');
+
+  function getToken(){ return sessionStorage.getItem('mp_admin_token') || ''; }
+  function setToken(t){ sessionStorage.setItem('mp_admin_token', t); }
+  function clearToken(){ sessionStorage.removeItem('mp_admin_token'); }
+
+  function showDashboard(){
+    gate.style.display = 'none';
+    dashboard.style.display = 'block';
+    loadBookings();
   }
-  document.getElementById('gate-pass').addEventListener('keydown', function(ev){
-    if(ev.key === 'Enter') checkPass();
+
+  function doLogin(){
+    var username = userInput.value.trim();
+    var password = passInput.value;
+    if(!username || !password) return;
+
+    gateBtn.disabled = true;
+    gateBtn.textContent = 'Logging in…';
+    gateError.style.display = 'none';
+
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({ action: 'login', username: username, password: password })
+    })
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      gateBtn.disabled = false;
+      gateBtn.textContent = 'Log in';
+      if(data.success && data.token){
+        setToken(data.token);
+        showDashboard();
+      }else{
+        gateError.textContent = data.message || 'Invalid Admin ID or password.';
+        gateError.style.display = 'block';
+      }
+    })
+    .catch(function(){
+      gateBtn.disabled = false;
+      gateBtn.textContent = 'Log in';
+      gateError.textContent = 'Could not reach the server. Please try again.';
+      gateError.style.display = 'block';
+    });
+  }
+
+  gateBtn.addEventListener('click', doLogin);
+  passInput.addEventListener('keydown', function(ev){ if(ev.key === 'Enter') doLogin(); });
+
+  document.getElementById('logout-btn').addEventListener('click', function(){
+    clearToken();
+    dashboard.style.display = 'none';
+    gate.style.display = 'block';
+    userInput.value = '';
+    passInput.value = '';
   });
-  if(sessionStorage.getItem('mp_admin_ok') === '1'){
-    document.getElementById('gate').style.display = 'none';
-    document.getElementById('dashboard').style.display = 'block';
-    render();
+
+  if(getToken()){
+    showDashboard();
   }
 
   function escapeHtml(str){
@@ -192,95 +243,128 @@
     });
   }
 
-  function loadEntries(key){
-    try{ return JSON.parse(localStorage.getItem(key) || '[]'); }
-    catch(e){ return []; }
-  }
+  var currentBookings = [];
 
-  function render(){
-    var bookings = loadEntries('mp_payment_entries').slice().reverse();
-    var feedback = loadEntries('mp_feedback_entries').slice().reverse();
+  function loadBookings(){
+    var tbody = document.getElementById('booking-tbody');
+    var loadingNote = document.getElementById('loading-note');
+    var emptyNote = document.getElementById('booking-empty');
+    var errBox = document.getElementById('refresh-error');
 
-    document.getElementById('booking-count').textContent = bookings.length;
-    document.getElementById('feedback-count').textContent = feedback.length;
+    tbody.innerHTML = '';
+    emptyNote.style.display = 'none';
+    loadingNote.style.display = 'block';
+    errBox.style.display = 'none';
 
-    var bTbody = document.getElementById('booking-tbody');
-    bTbody.innerHTML = '';
-    if(bookings.length === 0){
-      document.getElementById('booking-empty').style.display = 'block';
-    }else{
-      document.getElementById('booking-empty').style.display = 'none';
-      bookings.forEach(function(b){
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({ action: 'list_bookings', token: getToken() })
+    })
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      loadingNote.style.display = 'none';
+
+      if(data.code === 'UNAUTHORIZED'){
+        clearToken();
+        dashboard.style.display = 'none';
+        gate.style.display = 'block';
+        gateError.textContent = 'Session expired. Please log in again.';
+        gateError.style.display = 'block';
+        return;
+      }
+
+      if(!data.success){
+        errBox.textContent = data.message || 'Could not load bookings.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      currentBookings = data.bookings || [];
+      document.getElementById('booking-count').textContent = currentBookings.length;
+
+      if(currentBookings.length === 0){
+        emptyNote.style.display = 'block';
+        return;
+      }
+
+      currentBookings.slice().reverse().forEach(function(b){
         var tr = document.createElement('tr');
-        var submitted = b.submitted ? new Date(b.submitted).toLocaleString('en-GB', {dateStyle:'medium', timeStyle:'short'}) : '';
+        var options = STATUS_OPTIONS.map(function(s){
+          return '<option value="' + s + '"' + (s === b.status ? ' selected' : '') + '>' + s + '</option>';
+        }).join('');
+
         tr.innerHTML =
-          '<td>' + escapeHtml(submitted) + '</td>' +
-          '<td>' + escapeHtml(b.receiptId) + '</td>' +
+          '<td>' + escapeHtml(b.submitted) + '</td>' +
+          '<td>' + escapeHtml(b.type) + '</td>' +
+          '<td>' + escapeHtml(b.trackingNo) + '</td>' +
           '<td>' + escapeHtml(b.name) + '</td>' +
           '<td>' + escapeHtml(b.mobile) + '</td>' +
           '<td>' + escapeHtml(b.email) + '</td>' +
           '<td>' + escapeHtml(b.method) + '</td>' +
           '<td>' + escapeHtml(b.trxid) + '</td>' +
-          '<td>Tk 500</td>' +
-          '<td class="badge-pending">' + escapeHtml(b.status || 'Pending Confirmation') + '</td>';
-        bTbody.appendChild(tr);
+          '<td>' + escapeHtml(b.amount) + '</td>' +
+          '<td><select class="status-select" data-tracking="' + escapeHtml(b.trackingNo) + '">' + options + '</select></td>';
+        tbody.appendChild(tr);
       });
-    }
 
-    var fTbody = document.getElementById('feedback-tbody');
-    fTbody.innerHTML = '';
-    if(feedback.length === 0){
-      document.getElementById('feedback-empty').style.display = 'block';
-    }else{
-      document.getElementById('feedback-empty').style.display = 'none';
-      feedback.forEach(function(f){
-        var tr = document.createElement('tr');
-        tr.innerHTML =
-          '<td>' + escapeHtml(f.name) + '</td>' +
-          '<td>' + escapeHtml(f.mobile) + '</td>' +
-          '<td>' + escapeHtml(f.email) + '</td>' +
-          '<td>' + escapeHtml(f.description) + '</td>';
-        fTbody.appendChild(tr);
+      tbody.querySelectorAll('.status-select').forEach(function(sel){
+        sel.addEventListener('change', function(){
+          updateStatus(sel.getAttribute('data-tracking'), sel.value, sel);
+        });
       });
-    }
+    })
+    .catch(function(){
+      loadingNote.style.display = 'none';
+      errBox.textContent = 'Network error while loading bookings.';
+      errBox.style.display = 'block';
+    });
   }
 
-  function exportCSV(type){
-    var rows, headers, filename;
-    if(type === 'bookings'){
-      var bookings = loadEntries('mp_payment_entries');
-      headers = ['Submitted','TrackingNo','Name','Mobile','Email','Method','TrxID','Amount','Status'];
-      rows = bookings.map(function(b){
-        return [
-          b.submitted || '', b.receiptId || '', b.name || '', b.mobile || '',
-          b.email || '', b.method || '', b.trxid || '', '500', b.status || ''
-        ];
-      });
-      filename = 'bookings.csv';
-    }else{
-      var feedback = loadEntries('mp_feedback_entries');
-      headers = ['Name','Mobile','Email','Message'];
-      rows = feedback.map(function(f){
-        return [f.name || '', f.mobile || '', f.email || '', f.description || ''];
-      });
-      filename = 'feedback.csv';
-    }
+  function updateStatus(trackingNo, status, selectEl){
+    if(!trackingNo) return;
+    selectEl.disabled = true;
+
+    fetch(WEBHOOK_URL, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain'},
+      body: JSON.stringify({ action: 'update_status', token: getToken(), trackingNo: trackingNo, status: status })
+    })
+    .then(function(res){ return res.json(); })
+    .then(function(data){
+      selectEl.disabled = false;
+      if(!data.success){
+        alert(data.message || 'Could not update status.');
+      }
+    })
+    .catch(function(){
+      selectEl.disabled = false;
+      alert('Network error while updating status.');
+    });
+  }
+
+  document.getElementById('refresh-btn').addEventListener('click', loadBookings);
+
+  document.getElementById('export-btn').addEventListener('click', function(){
+    var headers = ['Submitted','Type','TrackingNo','Name','Mobile','Email','Method','TrxID','Amount','Status'];
+    var rows = currentBookings.map(function(b){
+      return [b.submitted, b.type, b.trackingNo, b.name, b.mobile, b.email, b.method, b.trxid, b.amount, b.status];
+    });
     var csv = headers.join(',') + '\n' + rows.map(function(r){
       return r.map(function(v){
-        var s = String(v).replace(/"/g, '""');
-        return '"' + s + '"';
+        return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
       }).join(',');
     }).join('\n');
     var blob = new Blob([csv], {type:'text/csv'});
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = filename;
+    a.download = 'bookings.csv';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-  }
+  });
 </script>
 </body>
 </html>

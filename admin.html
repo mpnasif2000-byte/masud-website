@@ -30,20 +30,43 @@
   .wrap{max-width:1200px; margin:0 auto; padding:0 24px;}
 
   header{
-    background:var(--ink);
+    background:linear-gradient(135deg, var(--ink), #1a3355);
     color:var(--canvas);
-    padding:24px 0;
+    padding:0;
+    position:relative;
+    overflow:hidden;
   }
-  header .wrap{display:flex; justify-content:space-between; align-items:center;}
-  header h1{color:var(--canvas); font-size:1.25rem; font-weight:500;}
+  header::before{
+    content:'';
+    position:absolute;
+    top:-40%; right:-8%;
+    width:360px; height:360px;
+    background:radial-gradient(circle, rgba(176,141,87,0.18), transparent 70%);
+    pointer-events:none;
+  }
+  header .wrap{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:26px 24px;
+    position:relative;
+  }
+  .header-left{display:flex; align-items:center; gap:14px;}
+  .logo-mark{
+    width:44px; height:44px; border-radius:50%;
+    background:var(--brass);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces',serif; font-weight:600; font-size:1.05rem; color:var(--ink);
+    flex-shrink:0;
+  }
+  header h1{color:var(--canvas); font-size:1.3rem; font-weight:500; line-height:1.25;}
   header span{color:var(--brass-soft); font-size:0.78rem; letter-spacing:0.04em;}
   .logout-btn{
     background:transparent; border:1px solid rgba(247,245,240,0.3); color:var(--canvas);
-    padding:8px 16px; border-radius:2px; font-family:inherit; font-size:0.82rem; cursor:pointer;
+    padding:9px 18px; border-radius:2px; font-family:inherit; font-size:0.82rem; cursor:pointer;
+    transition:background .2s ease;
   }
-  .logout-btn:hover{background:rgba(247,245,240,0.1);}
+  .logout-btn:hover{background:rgba(247,245,240,0.12);}
 
-  main{padding:36px 0 60px;}
+  main{padding:32px 0 60px;}
 
   #gate{
     max-width:380px;
@@ -109,8 +132,59 @@
     padding:12px 16px; margin-bottom:16px; font-size:0.85rem;
   }
 
+  /* ===== Stats + QR panel ===== */
+  .stats-row{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr) auto;
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .stat-card{
+    background:var(--white);
+    border:1px solid rgba(18,35,61,0.12);
+    border-radius:6px;
+    padding:18px 20px;
+    position:relative;
+    overflow:hidden;
+  }
+  .stat-card::before{
+    content:'';
+    position:absolute; top:0; left:0; width:4px; height:100%;
+    background:var(--brass);
+  }
+  .stat-label{
+    font-size:0.72rem; letter-spacing:0.05em; text-transform:uppercase;
+    color:var(--text-soft); font-weight:600; margin-bottom:8px;
+  }
+  .stat-value{
+    font-family:'Fraunces',serif; font-size:1.7rem; color:var(--ink); font-weight:600;
+  }
+  .qr-card{
+    background:var(--white);
+    border:1px solid rgba(18,35,61,0.12);
+    border-radius:6px;
+    padding:14px;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:6px;
+    min-width:120px;
+  }
+  .qr-card img{width:76px; height:76px; display:block; border-radius:2px;}
+  .qr-card span{font-size:0.66rem; color:var(--text-soft); text-align:center; letter-spacing:0.02em;}
+
+  .search-row{
+    display:flex; gap:10px; margin-bottom:20px; max-width:420px;
+  }
+  .search-row input{
+    flex:1; padding:11px 14px; border:1px solid rgba(18,35,61,0.2);
+    border-radius:2px; font-family:inherit; font-size:0.9rem;
+  }
+
+  @media(max-width:900px){
+    .stats-row{grid-template-columns:repeat(2, 1fr); }
+    .qr-card{grid-column:span 2;}
+  }
   @media(max-width:700px){
-    header .wrap{flex-direction:column; align-items:flex-start; gap:10px;}
+    header .wrap{flex-direction:column; align-items:flex-start; gap:14px;}
   }
 </style>
 </head>
@@ -130,9 +204,12 @@
 <div id="dashboard" style="display:none;">
   <header>
     <div class="wrap">
-      <div>
-        <h1>Masud Pervez — Admin Dashboard</h1>
-        <span>Live bookings from Google Sheets</span>
+      <div class="header-left">
+        <div class="logo-mark">MP</div>
+        <div>
+          <h1>Masud Pervez — Admin</h1>
+          <span>Live bookings from Google Sheets</span>
+        </div>
       </div>
       <button class="logout-btn" id="logout-btn">Log out</button>
     </div>
@@ -141,6 +218,34 @@
   <main>
     <div class="wrap">
       <div id="refresh-error"></div>
+
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-label">Total Bookings</div>
+          <div class="stat-value" id="stat-total">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-value" id="stat-revenue">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pending</div>
+          <div class="stat-value" id="stat-pending">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Confirmed</div>
+          <div class="stat-value" id="stat-confirmed">—</div>
+        </div>
+        <div class="qr-card">
+          <img id="site-qr" src="" alt="QR to live site">
+          <span>Scan to open site</span>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input type="text" id="search-input" placeholder="Search by Tracking No, name, or mobile…">
+        <button class="btn" id="search-clear">Clear</button>
+      </div>
 
       <div class="section-head">
         <h2>Bookings <span class="count-pill" id="booking-count">0</span></h2>
@@ -237,6 +342,14 @@
     showDashboard();
   }
 
+  (function setupQr(){
+    var siteUrl = 'https://mpnasif2000-byte.github.io/masud-website/';
+    var qrImg = document.getElementById('site-qr');
+    if(qrImg){
+      qrImg.src = 'https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=0&data=' + encodeURIComponent(siteUrl);
+    }
+  })();
+
   function escapeHtml(str){
     return String(str == null ? '' : str).replace(/[&<>"']/g, function(c){
       return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
@@ -245,13 +358,87 @@
 
   var currentBookings = [];
 
-  function loadBookings(){
+  function computeStats(bookings){
+    var total = bookings.length;
+    var revenue = bookings.reduce(function(sum, b){
+      var n = parseFloat(String(b.amount || '0').replace(/[^\d.]/g, ''));
+      return sum + (isNaN(n) ? 0 : n);
+    }, 0);
+    var pending = bookings.filter(function(b){ return (b.status || 'Pending') === 'Pending'; }).length;
+    var confirmed = bookings.filter(function(b){ return b.status === 'Confirmed' || b.status === 'Completed'; }).length;
+
+    document.getElementById('stat-total').textContent = total;
+    document.getElementById('stat-revenue').textContent = 'Tk ' + revenue.toLocaleString('en-US');
+    document.getElementById('stat-pending').textContent = pending;
+    document.getElementById('stat-confirmed').textContent = confirmed;
+  }
+
+  function renderTable(bookings){
     var tbody = document.getElementById('booking-tbody');
+    var emptyNote = document.getElementById('booking-empty');
+
+    tbody.innerHTML = '';
+    document.getElementById('booking-count').textContent = bookings.length;
+
+    if(bookings.length === 0){
+      emptyNote.style.display = 'block';
+      return;
+    }
+    emptyNote.style.display = 'none';
+
+    bookings.slice().reverse().forEach(function(b){
+      var tr = document.createElement('tr');
+      var options = STATUS_OPTIONS.map(function(s){
+        return '<option value="' + s + '"' + (s === b.status ? ' selected' : '') + '>' + s + '</option>';
+      }).join('');
+
+      tr.innerHTML =
+        '<td>' + escapeHtml(b.submitted) + '</td>' +
+        '<td>' + escapeHtml(b.type) + '</td>' +
+        '<td>' + escapeHtml(b.trackingNo) + '</td>' +
+        '<td>' + escapeHtml(b.name) + '</td>' +
+        '<td>' + escapeHtml(b.mobile) + '</td>' +
+        '<td>' + escapeHtml(b.email) + '</td>' +
+        '<td>' + escapeHtml(b.method) + '</td>' +
+        '<td>' + escapeHtml(b.trxid) + '</td>' +
+        '<td>' + escapeHtml(b.amount) + '</td>' +
+        '<td><select class="status-select" data-tracking="' + escapeHtml(b.trackingNo) + '">' + options + '</select></td>';
+      tbody.appendChild(tr);
+    });
+
+    tbody.querySelectorAll('.status-select').forEach(function(sel){
+      sel.addEventListener('change', function(){
+        updateStatus(sel.getAttribute('data-tracking'), sel.value, sel);
+      });
+    });
+  }
+
+  function applySearch(){
+    var q = document.getElementById('search-input').value.trim().toLowerCase();
+    if(!q){
+      renderTable(currentBookings);
+      return;
+    }
+    var filtered = currentBookings.filter(function(b){
+      return String(b.trackingNo || '').toLowerCase().indexOf(q) !== -1 ||
+             String(b.name || '').toLowerCase().indexOf(q) !== -1 ||
+             String(b.mobile || '').toLowerCase().indexOf(q) !== -1;
+    });
+    renderTable(filtered);
+  }
+
+  document.getElementById('search-input').addEventListener('input', applySearch);
+  document.getElementById('search-clear').addEventListener('click', function(){
+    document.getElementById('search-input').value = '';
+    renderTable(currentBookings);
+  });
+
+  function loadBookings(){
     var loadingNote = document.getElementById('loading-note');
     var emptyNote = document.getElementById('booking-empty');
     var errBox = document.getElementById('refresh-error');
 
-    tbody.innerHTML = '';
+    document.getElementById('booking-tbody').innerHTML = '';
     emptyNote.style.display = 'none';
     loadingNote.style.display = 'block';
     errBox.style.display = 'none';
@@ -281,38 +468,8 @@
       }
 
       currentBookings = data.bookings || [];
-      document.getElementById('booking-count').textContent = currentBookings.length;
-
-      if(currentBookings.length === 0){
-        emptyNote.style.display = 'block';
-        return;
-      }
-
-      currentBookings.slice().reverse().forEach(function(b){
-        var tr = document.createElement('tr');
-        var options = STATUS_OPTIONS.map(function(s){
-          return '<option value="' + s + '"' + (s === b.status ? ' selected' : '') + '>' + s + '</option>';
-        }).join('');
-
-        tr.innerHTML =
-          '<td>' + escapeHtml(b.submitted) + '</td>' +
-          '<td>' + escapeHtml(b.type) + '</td>' +
-          '<td>' + escapeHtml(b.trackingNo) + '</td>' +
-          '<td>' + escapeHtml(b.name) + '</td>' +
-          '<td>' + escapeHtml(b.mobile) + '</td>' +
-          '<td>' + escapeHtml(b.email) + '</td>' +
-          '<td>' + escapeHtml(b.method) + '</td>' +
-          '<td>' + escapeHtml(b.trxid) + '</td>' +
-          '<td>' + escapeHtml(b.amount) + '</td>' +
-          '<td><select class="status-select" data-tracking="' + escapeHtml(b.trackingNo) + '">' + options + '</select></td>';
-        tbody.appendChild(tr);
-      });
-
-      tbody.querySelectorAll('.status-select').forEach(function(sel){
-        sel.addEventListener('change', function(){
-          updateStatus(sel.getAttribute('data-tracking'), sel.value, sel);
-        });
-      });
+      computeStats(currentBookings);
+      renderTable(currentBookings);
     })
     .catch(function(){
       loadingNote.style.display = 'none';

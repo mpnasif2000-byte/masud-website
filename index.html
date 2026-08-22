@@ -333,6 +333,63 @@
     color:var(--slate);
     font-weight:600;
   }
+
+  /* ===== PRODUCTS ===== */
+  .product-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:24px;
+  }
+  .product-card{
+    background:var(--white);
+    border:1px solid rgba(18,35,61,0.12);
+    border-radius:4px;
+    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    transition:transform .3s ease, box-shadow .3s ease;
+  }
+  .product-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 18px 32px -20px rgba(18,35,61,0.35);
+  }
+  .product-img{
+    aspect-ratio:4/3;
+    background:linear-gradient(150deg, var(--canvas-warm), var(--brass-soft));
+    position:relative;
+  }
+  .product-img::after{
+    content:'Photo';
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase;
+    color:rgba(18,35,61,0.35);
+  }
+  .product-body{padding:18px 18px 20px;}
+  .product-tag{
+    font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase;
+    color:var(--slate); font-weight:600; margin-bottom:6px;
+  }
+  .product-body h3{font-size:1.05rem; font-weight:500; margin-bottom:6px;}
+  .product-desc{font-size:0.85rem; color:var(--text-soft); margin-bottom:14px; min-height:2.6em;}
+  .product-foot{
+    display:flex; justify-content:space-between; align-items:center;
+    border-top:1px solid rgba(18,35,61,0.1); padding-top:12px;
+  }
+  .product-price{font-family:'Fraunces',serif; font-size:1.15rem; color:var(--ink); font-weight:600;}
+  .product-btn{
+    background:var(--ink); color:var(--canvas); font-size:0.8rem;
+    padding:8px 16px; border-radius:2px; letter-spacing:0.02em;
+    transition:background .2s ease;
+  }
+  .product-btn:hover{background:var(--brass);}
+
+  @media(max-width:960px){
+    .product-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media(max-width:520px){
+    .product-grid{grid-template-columns:1fr;}
+  }
   .work-card h3{
     font-size:1.2rem;
     margin-top:16px;
@@ -543,6 +600,7 @@
       <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
+      <a href="#products">Products</a>
       <a href="#payment">Book &amp; Pay</a>
       <a href="#track">Track</a>
       <a href="#contact">Contact</a>
@@ -655,6 +713,163 @@
   </div>
 </section>
 
+<section id="products">
+  <div class="wrap">
+    <div class="section-label">
+      <span class="num">04</span>
+      <h2>Products</h2>
+    </div>
+    <p style="color:var(--text-soft); max-width:56ch; margin-top:-30px; margin-bottom:40px;">Browse available products and packages below.</p>
+
+    <div class="product-grid">
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 1</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%201" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 2</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%202" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 3</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%203" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 4</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%204" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 5</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%205" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 6</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%206" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 7</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%207" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 8</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%208" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 9</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%209" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 10</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%2010" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 11</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%2011" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-img"></div>
+        <div class="product-body">
+          <div class="product-tag">Category</div>
+          <h3>Product 12</h3>
+          <p class="product-desc">Short description of this product goes here.</p>
+          <div class="product-foot">
+            <span class="product-price">৳0</span>
+            <a href="https://wa.me/8801880660422?text=Hi%2C%20I%27m%20interested%20in%20Product%2012" target="_blank" rel="noopener" class="product-btn">Order</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <div class="testimonial">
   <div class="wrap">
     <blockquote>"Masud didn't hand us a strategy deck — he sat with our team until the plan actually fit how we work. Six months later, it still does."</blockquote>
@@ -666,7 +881,7 @@
   <div class="wrap contact-grid">
     <div>
       <div class="section-label">
-        <span class="num">04</span>
+        <span class="num">05</span>
         <h2>Let's talk</h2>
       </div>
       <p style="color:var(--text-soft); max-width:44ch;">First conversations are free — 30 minutes to see whether there's a real fit before anything else.</p>
@@ -686,7 +901,7 @@
 <section id="payment">
   <div class="wrap">
     <div class="section-label">
-      <span class="num">05</span>
+      <span class="num">06</span>
       <h2>Book &amp; Pay</h2>
     </div>
     <p style="color:var(--text-soft); max-width:56ch; margin-top:-30px; margin-bottom:40px;">Secure your consultation slot with a booking fee of <b style="color:var(--ink);">৳500</b> via bKash, Nagad, Rocket, or bank transfer — then confirm below.</p>
@@ -837,7 +1052,7 @@
 <section id="track">
   <div class="wrap">
     <div class="section-label">
-      <span class="num">06</span>
+      <span class="num">07</span>
       <h2>Track Your Booking</h2>
     </div>
     <p style="color:var(--text-soft); max-width:56ch; margin-top:-30px; margin-bottom:32px;">Enter the Tracking No. from your receipt to check your booking status.</p>
@@ -856,7 +1071,7 @@
 <section id="feedback">
   <div class="wrap">
     <div class="section-label">
-      <span class="num">07</span>
+      <span class="num">08</span>
       <h2>Client Feedback</h2>
     </div>
     <p style="color:var(--text-soft); max-width:56ch; margin-top:-30px; margin-bottom:40px;">Leave your details and a short note — every submission is added to the table below.</p>
@@ -960,7 +1175,7 @@
     header.classList.toggle('scrolled', window.scrollY > 12);
   }, {passive:true});
 
-  var targets = document.querySelectorAll('#about, #services, #work, #payment, #feedback, #contact');
+  var targets = document.querySelectorAll('#about, #services, #work, #products, #payment, #track, #feedback, #contact');
   targets.forEach(function(el){ el.classList.add('reveal'); });
 
   if('IntersectionObserver' in window){
